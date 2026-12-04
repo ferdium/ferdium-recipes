@@ -1,0 +1,10 @@
+{
+  "id": "clrd",
+  "name": "clrd",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/thejdubb02/clrd",
+  "config": {
+    "hasCustomUrl": true
+  }
+}
