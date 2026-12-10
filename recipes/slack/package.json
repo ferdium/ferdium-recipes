@@ -1,13 +1,14 @@
 {
   "id": "slack",
   "name": "Slack",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "license": "MIT",
   "config": {
     "serviceURL": "https://{teamId}.slack.com",
     "hasNotificationSound": true,
     "hasIndirectMessages": true,
     "hasTeamId": true,
+    "hasCustomUrl": true,
     "urlInputSuffix": ".slack.com"
   }
 }
