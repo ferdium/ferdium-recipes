@@ -17,19 +17,20 @@ module.exports = (Ferdium, settings) => {
     let directCount = 0;
     let groupCount = 0;
 
-    const directCountSelector = document.querySelectorAll(
-      '.chat-list .ListItem.private .ChatBadge.unread:not(.muted)',
-    );
-    const groupCountSelector = document.querySelectorAll(
-      '.chat-list .ListItem.group .ChatBadge.unread:not(.muted)',
-    );
+    for (const chat of document.querySelectorAll(
+      '.chat-list .ListItem.private, .chat-list .ListItem.group',
+    )) {
+      const badge = chat.querySelector('.subtitle .chat-badge-transition');
 
-    for (const badge of directCountSelector) {
-      directCount += Ferdium.safeParseInt(badge.textContent);
-    }
+      if (badge && !chat.querySelector('.info-row .icon-muted')) {
+        const count = Ferdium.safeParseInt(badge.textContent);
 
-    for (const badge of groupCountSelector) {
-      groupCount += Ferdium.safeParseInt(badge.textContent);
+        if (chat.classList.contains('private')) {
+          directCount += count;
+        } else {
+          groupCount += count;
+        }
+      }
     }
 
     Ferdium.setBadge(directCount, groupCount);
