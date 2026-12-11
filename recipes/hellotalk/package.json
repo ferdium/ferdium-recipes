@@ -1,0 +1,15 @@
+{
+  "id": "hellotalk",
+  "name": "HelloTalk",
+  "version": "1.0.0",
+  "license": "MIT",
+  "aliases": [
+    "Hello Talk"
+  ],
+  "config": {
+    "serviceURL": "https://web.hellotalk.com/",
+    "hasNotificationSound": true,
+    "hasDirectMessages": true,
+    "hasIndirectMessages": true
+  }
+}
