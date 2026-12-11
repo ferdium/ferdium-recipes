@@ -1,0 +1,17 @@
+/* HelloTalk sets no base font, so popups fall back to a serif font */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+
+/* HelloTalk limits the chat to 1240px on wide screens */
+body .mainWrapper > .mainChat {
+  width: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
