@@ -259,7 +259,12 @@ const compress = (src, dest) =>
           const pkgJsonRelative = path.normalize(
             path.relative(repoRoot, packageJson),
           );
-          if (result.files.some(({ file }) => file === pkgJsonRelative)) {
+          // git reports paths with '/', path.normalize uses '\' on Windows
+          if (
+            result.files.some(
+              ({ file }) => path.normalize(file) === pkgJsonRelative,
+            )
+          ) {
             git.diff(pkgJsonRelative, (_diffErr, diffResult) => {
               if (diffResult && !pkgVersionChangedMatcher.test(diffResult)) {
                 configErrors.push(
