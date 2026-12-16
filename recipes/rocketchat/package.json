@@ -1,13 +1,14 @@
 {
   "id": "rocketchat",
   "name": "Rocket.Chat",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "license": "MIT",
   "config": {
     "serviceURL": "https://{teamId}.rocket.chat",
     "hasNotificationSound": true,
     "hasCustomUrl": true,
     "hasTeamId": true,
-    "urlInputSuffix": ".rocket.chat"
+    "urlInputSuffix": ".rocket.chat",
+    "hasIndirectMessages": true
   }
 }
