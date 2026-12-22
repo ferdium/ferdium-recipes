@@ -1,10 +1,10 @@
 {
   "id": "hangouts",
   "name": "Google Chat",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "license": "MIT",
   "config": {
-    "serviceURL": "https://mail.google.com/chat/",
+    "serviceURL": "https://chat.google.com/",
     "hasNotificationSound": true
   }
 }
