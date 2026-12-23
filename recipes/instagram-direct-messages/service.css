@@ -1,15 +1,9 @@
-#react-root>section>.t30g8.L1C6I,
-#react-root>section>div:first-child {
-    padding-top: 0;
+[data-ferdium-hidden-rail] {
+  display: none !important;
 }
 
-#react-root>section .Hz2_lz6s.Hz2lFlF,
-#react-root>section>div:first-child>div:first-child {
-    display: none;
-}
-
-#react-root>section .i0EQd {
-    max-width: unset !important;
+[data-ferdium-rail-offset] {
+  padding-left: 0 !important;
 }
 
 /* Instagram's DM loading-skeleton shimmer animates height/transform on SVG
