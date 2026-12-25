@@ -17,19 +17,20 @@ module.exports = (Ferdium, settings) => {
     let directCount = 0;
     let groupCount = 0;
 
-    const directCountSelector = document.querySelectorAll(
-      '.chat-list .ListItem.private .ChatBadge.unread:not(.muted)',
-    );
-    const groupCountSelector = document.querySelectorAll(
-      '.chat-list .ListItem.group .ChatBadge.unread:not(.muted)',
-    );
+    for (const chat of document.querySelectorAll(
+      '.chat-list .ListItem.private, .chat-list .ListItem.group',
+    )) {
+      const badge = chat.querySelector('.subtitle .chat-badge-transition');
 
-    for (const badge of directCountSelector) {
-      directCount += Ferdium.safeParseInt(badge.textContent);
-    }
+      if (badge && !chat.querySelector('.info-row .icon-muted')) {
+        const count = Ferdium.safeParseInt(badge.textContent);
 
-    for (const badge of groupCountSelector) {
-      groupCount += Ferdium.safeParseInt(badge.textContent);
+        if (chat.classList.contains('private')) {
+          directCount += count;
+        } else {
+          groupCount += count;
+        }
+      }
     }
 
     Ferdium.setBadge(directCount, groupCount);
@@ -85,9 +86,6 @@ module.exports = (Ferdium, settings) => {
 
   Ferdium.injectCSS(_path.default.join(__dirname, 'service.css'));
 
-  // This is a hack to get the telegram web app to open links in Ferdium (otherwise it asks to deeplink and open with any tg:// protocol handler)
-  window.onload(() => {});
-
   // TODO: See how this can be moved into the main ferdium app and sent as an ipc message for opening with a new window or same Ferdium recipe's webview based on user's preferences
   document.addEventListener(
     'click',
@@ -100,14 +98,14 @@ module.exports = (Ferdium, settings) => {
           ? link.getAttribute('href')
           : button.getAttribute('title');
 
-        if (!Ferdium.isImage(link)) {
+        if (!link || !Ferdium.isImage(link)) {
           event.preventDefault();
           event.stopPropagation();
 
           if (
             settings.trapLinkClicks === true ||
-            url.includes('t.me') ||
-            url.includes('web.telegram.org')
+            (URL.canParse(url) &&
+              /(^|\.)(t\.me|web\.telegram\.org)$/.test(new URL(url).hostname))
           ) {
             window.location.href = url;
           } else {
