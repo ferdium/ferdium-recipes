@@ -18,7 +18,13 @@ module.exports = Ferdium => {
       query.onsuccess = event => {
         for (const chat of event.target.result) {
           if (chat.unreadCount > 0 && !chat.archive) {
-            if (chat.muteExpiration != 0 || chat.isAutoMuted) {
+            // Unix timestamp in seconds, or -1 when muted forever
+            const isMuted =
+              chat.muteExpiration === -1 ||
+              chat.muteExpiration > Date.now() / 1000 ||
+              chat.isAutoMuted;
+
+            if (isMuted) {
               unreadMutedCount += chat.unreadCount;
             } else {
               unreadCount += chat.unreadCount;
