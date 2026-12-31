@@ -1,0 +1,16 @@
+{
+  "id": "bitpont",
+  "name": "Bitpont",
+  "version": "1.0.0",
+  "license": "MIT",
+  "aliases": [
+    "Bitpont Swap",
+    "Bitpont Bridge"
+  ],
+  "config": {
+    "serviceURL": "https://www.bitpont.com/swap/sol/usdc/",
+    "hasDirectMessages": false,
+    "hasIndirectMessages": false,
+    "message": "Compare a swap quote or choose Bridge to move tokens between networks. You can review quotes without a connected wallet."
+  }
+}
